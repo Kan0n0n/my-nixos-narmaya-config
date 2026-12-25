@@ -1,0 +1,74 @@
+[env]
+TERM = "xterm-256color"
+
+[terminal.shell]
+program = "/run/current-system/sw/bin/zsh"
+args = ["-l"]
+
+[window]
+opacity = 0.90
+dynamic_padding = true
+padding = { x = 10, y = 10 }
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[font]
+size = 11.5
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font"
+style = "Bold Italic"
+
+[cursor]
+style = { shape = "Beam", blinking = "On" }
+vi_mode_style = { shape = "Block", blinking = "Off" }
+
+[selection]
+save_to_clipboard = true
+
+# Narmaya Pink-Purple palette
+[colors.primary]
+background = "#1b1423"
+foreground = "#f3e6f7"
+
+[colors.normal]
+black   = "#231a2e"
+red     = "#ff6e9c"
+green   = "#d9a4eb"
+yellow  = "#f0b98c"
+blue    = "#b68cf5"
+magenta = "#e88fc4"
+cyan    = "#f7b2db"
+white   = "#d4bce0"
+
+[colors.bright]
+black   = "#4e3c5f"
+red     = "#ff85ae"
+green   = "#e3bcf2"
+yellow  = "#f5cca8"
+blue    = "#c9a7f8"
+magenta = "#f0a6d2"
+cyan    = "#fbc6e5"
+white   = "#f3e6f7"
+
+[[colors.indexed_colors]]
+index = 16
+color = "#f5a97f"
+
+[[colors.indexed_colors]]
+index = 17
+color = "#e05285"

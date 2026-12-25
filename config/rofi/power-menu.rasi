@@ -1,0 +1,96 @@
+/* Narmaya Pink-Purple — osu!-inspired vertical Power Menu with standee */
+
+* {
+    bg-backdrop:   #1b1423d6;
+    bg-card:       #261c32f2;
+    bg-card-sel:   #f7b2db;
+    fg:            #f3e6f7;
+    fg-sel:        #1b1423;
+    border-col:    #4e3c5f;
+    border-sel:    #f7b2db;
+    accent:        #e88fc4;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "JetBrainsMono Nerd Font 11";
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
+}
+
+window {
+    fullscreen:       true;
+    background-color: @bg-backdrop;
+    padding:          160px 100px;
+}
+
+mainbox {
+    orientation:      horizontal;
+    background-color: transparent;
+    spacing:          40px;
+    children:         [ "gridbox", "standee" ];
+}
+
+gridbox {
+    expand:           true;
+    orientation:      vertical;
+    background-color: transparent;
+    children:         [ "dummy-top", "listview", "dummy-bottom" ];
+}
+
+dummy-top,
+dummy-bottom {
+    expand:           true;
+    background-color: transparent;
+}
+
+listview {
+    expand:           false;
+    columns:          1;
+    lines:            6;
+    fixed-columns:    true;
+    fixed-height:     true;
+    scrollbar:        false;
+    spacing:          14px;
+    background-color: transparent;
+}
+
+element {
+    orientation:      horizontal;
+    padding:          14px 24px;
+    background-color: @bg-card;
+    border:           1px solid;
+    border-color:     @border-col;
+    border-radius:    10px;
+    cursor:           pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: @bg-card;
+    text-color:       @fg;
+}
+
+element selected.normal,
+element selected.active {
+    background-color: @bg-card-sel;
+    border-color:     @border-sel;
+    text-color:       @fg-sel;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    horizontal-align: 0.0;
+    vertical-align:   0.5;
+    font:             "JetBrainsMono Nerd Font Bold 11";
+    cursor:           inherit;
+}
+
+standee {
+    expand:           false;
+    width:            420px;
+    background-color: transparent;
+    background-image: url("/home/philine/.config/waybar/assets/narmaya/standee.png", width);
+    border-radius:    0px;
+}

@@ -1,0 +1,16 @@
+[SddmGreeterTheme]
+Name=Narmaya Plum
+Description=Deep plum-night SDDM theme with sakura pink and lavender accents
+Author=Philine
+Copyright=(c) 2026
+License=MIT
+Type=sddm-theme
+Version=1.0
+Website=
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=narmaya-plum
+Theme-API=2.0
+QtVersion=6

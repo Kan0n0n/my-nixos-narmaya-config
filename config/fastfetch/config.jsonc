@@ -1,0 +1,89 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "source": "~/.config/fastfetch/narmaya-chibi.png",
+        "width": 22,
+        "height": 10,
+        "padding": {
+            "top": 2,
+            "left": 1,
+            "right": 2
+        }
+    },
+    "display": {
+        "separator": " ",
+        "color": {
+            "keys": "#e88fc4",
+            "title": "#f7b2db",
+            "separator": "#6b567d"
+        }
+    },
+    "modules": [
+        {
+            "type": "title",
+            "format": "{#36}{user-name}{#34}@{#35}{host-name}"
+        },
+        {
+            "type": "separator",
+            "string": "─"
+        },
+        {
+            "type": "os",
+            "key": "  OS ",
+            "format": "{pretty-name}",
+            "keyColor": "#f7b2db"
+        },
+        {
+            "type": "kernel",
+            "key": "󰌽  Ker",
+            "format": "{release}",
+            "keyColor": "#e88fc4"
+        },
+        {
+            "type": "wm",
+            "key": "  WM ",
+            "format": "{pretty-name} {version}",
+            "keyColor": "#b68cf5"
+        },
+        {
+            "type": "shell",
+            "key": "  Sh ",
+            "format": "{pretty-name} {version}",
+            "keyColor": "#f7b2db"
+        },
+        {
+            "type": "cpu",
+            "key": "󰻠  CPU",
+            "format": "{name}",
+            "keyColor": "#e88fc4"
+        },
+        {
+            "type": "gpu",
+            "key": "󰢮  GPU",
+            "format": "{name}",
+            "keyColor": "#b68cf5"
+        },
+        {
+            "type": "memory",
+            "key": "󰍛  RAM",
+            "format": "{used} / {total} ({percentage})",
+            "keyColor": "#f7b2db"
+        },
+        {
+            "type": "uptime",
+            "key": "󰅐  Up ",
+            "keyColor": "#e88fc4"
+        },
+        {
+            "type": "battery",
+            "key": "󰁹  Bat",
+            "format": "{capacity} ({status})",
+            "keyColor": "#d9a4eb"
+        },
+        "break",
+        {
+            "type": "colors",
+            "symbol": "square"
+        }
+    ]
+}

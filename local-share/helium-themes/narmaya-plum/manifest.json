@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "version": "1.0",
+  "name": "Narmaya Plum",
+  "description": "Deep plum-night theme with sakura pink and lavender-violet accents",
+  "theme": {
+    "colors": {
+      "frame": [27, 20, 35],
+      "frame_inactive": [23, 17, 30],
+      "toolbar": [35, 26, 46],
+      "tab_text": [243, 230, 247],
+      "tab_background_text": [179, 152, 196],
+      "tab_background_text_inactive": [107, 86, 125],
+      "bookmark_text": [243, 230, 247],
+      "ntp_background": [27, 20, 35],
+      "ntp_text": [243, 230, 247],
+      "ntp_link": [247, 178, 219],
+      "button_background": [47, 35, 59],
+      "omnibox_background": [27, 20, 35],
+      "omnibox_text": [243, 230, 247],
+      "toolbar_button_icon": [232, 143, 196],
+      "toolbar_text": [243, 230, 247]
+    },
+    "tints": {
+      "buttons": [0.9, 0.45, 0.72],
+      "frame": [0.76, 0.3, 0.12]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

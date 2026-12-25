@@ -1,0 +1,234 @@
+/* Single-bar Narmaya Pink-Purple Waybar — slim square glow border + glowing underlines */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 9px;
+    font-weight: 600;
+    border-radius: 0px;
+    min-height: 0;
+}
+
+/* Transparent outer layer so the square glow shadow renders cleanly on all 4 sides */
+window#waybar {
+    background: transparent;
+    color: #f3e6f7;
+}
+
+/* Single continuous slim square bar with frosted glass transparency + glowing border */
+window#waybar > box {
+    margin: 1px 8px 2px 8px;
+    padding: 0 6px;
+    background-color: rgba(27, 20, 35, 0.88);
+    border: 1px solid #e88fc4;
+    box-shadow:
+        0 0 6px 1px rgba(247, 178, 219, 0.42),
+        inset 0 0 4px rgba(182, 140, 245, 0.18);
+}
+
+/* Tooltips matching the exact square glow style */
+tooltip {
+    background-color: rgba(27, 20, 35, 0.96);
+    border: 1px solid #e88fc4;
+    border-radius: 0px;
+    box-shadow: 0 0 6px rgba(247, 178, 219, 0.35);
+}
+
+tooltip label {
+    color: #f3e6f7;
+    padding: 4px 6px;
+}
+
+/* --- Left: Chibi Narmaya Power Button, Workspaces & Clock --- */
+#custom-power {
+    font-size: 1px;
+    min-width: 22px;
+    min-height: 18px;
+    padding: 0 2px;
+    margin: 0 5px 0 1px;
+    background-color: transparent;
+    background-image: url("file:///home/philine/.config/waybar/assets/narmaya/idle.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    box-shadow: inset 0 -4px 8px -2px rgba(247, 178, 219, 0);
+    border-right: 1px solid #2f233b;
+    border-bottom: 2px solid transparent;
+    transition: all 120ms ease;
+}
+
+#custom-power:hover,
+#custom-power label:hover,
+#custom-power box:hover,
+widget:hover > #custom-power {
+    background-color: rgba(232, 143, 196, 0.25);
+    border-bottom: 2px solid #f7b2db;
+    box-shadow: inset 0 -5px 9px -2px rgba(247, 178, 219, 0.95);
+}
+
+#workspaces {
+    margin: 0 6px 0 0;
+}
+
+#workspaces button {
+    min-height: 0;
+    min-width: 0;
+    padding: 0 6px;
+    margin: 0 1px;
+    color: #6b567d;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    transition: all 120ms ease;
+}
+
+#workspaces button:hover {
+    color: #f3e6f7;
+    border-bottom: 2px solid #4e3c5f;
+    box-shadow: inset 0 -3px 5px -2px rgba(232, 143, 196, 0.35);
+}
+
+#workspaces button.occupied {
+    color: #d4bce0;
+}
+
+#workspaces button.active {
+    color: #f7b2db;
+    background: transparent;
+    border-bottom: 2px solid #f7b2db;
+    box-shadow: inset 0 -4px 7px -2px rgba(247, 178, 219, 0.85);
+}
+
+#workspaces button.urgent {
+    color: #ff6e9c;
+    background: transparent;
+    border-bottom: 2px solid #ff6e9c;
+    box-shadow: inset 0 -4px 7px -2px rgba(255, 110, 156, 0.85);
+}
+
+#clock {
+    padding: 0 8px;
+    margin: 0;
+    font-size: 9.5px;
+    color: #f3e6f7;
+    border-left: 1px solid #2f233b;
+}
+
+/* --- Center: Player Controls + Cava ONLY --- */
+#custom-player-prev,
+#custom-player-next {
+    padding: 0 5px;
+    margin: 0;
+    color: #e88fc4;
+    font-size: 9.5px;
+    transition: color 120ms ease, background-color 120ms ease;
+}
+
+#custom-player-prev:hover,
+#custom-player-next:hover {
+    color: #f7b2db;
+    background-color: rgba(247, 178, 219, 0.14);
+}
+
+#mpris {
+    padding: 0 8px;
+    margin: 0;
+    color: #f3e6f7;
+    background-color: rgba(182, 140, 245, 0.10);
+    border-left: 1px solid #2f233b;
+    border-right: 1px solid #2f233b;
+}
+
+#mpris.paused {
+    color: #b68cf5;
+}
+
+#custom-cava {
+    padding: 0 8px 0 10px;
+    margin: 0;
+    color: #f7b2db;
+    letter-spacing: 1px;
+    border-left: 1px solid #2f233b;
+}
+
+/* --- Right: Compact Telemetry with Glowing Underlines + Tray --- */
+#memory,
+#wireplumber,
+#backlight,
+#battery {
+    padding: 0 8px;
+    margin: 0 2px;
+    background: transparent;
+    border-left: 1px solid #2f233b;
+    transition: all 120ms ease;
+}
+
+#memory {
+    color: #f3e6f7;
+    border-bottom: 2px solid #e88fc4;
+    box-shadow: inset 0 -4px 7px -2px rgba(232, 143, 196, 0.70);
+}
+
+#wireplumber {
+    color: #f7b2db;
+    border-bottom: 2px solid #f7b2db;
+    box-shadow: inset 0 -4px 7px -2px rgba(247, 178, 219, 0.75);
+}
+
+#wireplumber.muted {
+    color: #6b567d;
+    border-bottom: 2px solid #4e3c5f;
+    box-shadow: none;
+}
+
+#backlight {
+    color: #b68cf5;
+    border-bottom: 2px solid #b68cf5;
+    box-shadow: inset 0 -4px 7px -2px rgba(182, 140, 245, 0.70);
+}
+
+#battery {
+    color: #d9a4eb;
+    border-bottom: 2px solid #d9a4eb;
+    box-shadow: inset 0 -4px 7px -2px rgba(217, 164, 235, 0.70);
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #f7b2db;
+    border-bottom: 2px solid #f7b2db;
+    box-shadow: inset 0 -4px 7px -2px rgba(247, 178, 219, 0.80);
+}
+
+#battery.warning:not(.charging) {
+    color: #f0b98c;
+    border-bottom: 2px solid #f0b98c;
+    box-shadow: inset 0 -4px 7px -2px rgba(240, 185, 140, 0.80);
+}
+
+#battery.critical:not(.charging) {
+    color: #ff6e9c;
+    border-bottom: 2px solid #ff6e9c;
+    box-shadow: inset 0 -4px 8px -2px rgba(255, 110, 156, 0.90);
+}
+
+#memory:hover,
+#wireplumber:hover,
+#backlight:hover,
+#battery:hover {
+    background-color: rgba(232, 143, 196, 0.12);
+}
+
+#tray {
+    padding: 0 4px 0 8px;
+    margin: 0;
+    border-left: 1px solid #2f233b;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    border-bottom: 2px solid #ff6e9c;
+}
