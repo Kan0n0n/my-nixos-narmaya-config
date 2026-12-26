@@ -1,23 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-bar="▁▂▃▄▅▆▇█"
-dict="s/;//g;"
-for ((i = 0; i < ${#bar}; i++)); do
-    dict="${dict}s/$i/${bar:$i:1}/g;"
-done
+readonly BARS="▁▂▃▄▅▆▇█"
+readonly POLL_INTERVAL=1
 
-cfg="$(mktemp /tmp/waybar-cava.XXXXXX.conf)"
-cleanup() {
-    trap - EXIT INT TERM
-    rm -f "$cfg" "$cfg.active"
-    # Stop only our own cava (never `kill 0`: that signals waybar too)
-    pkill -f -- "$cfg" 2>/dev/null || true
-    exit 0
+build_bar_sed_script() {
+    local script="s/;//g;"
+    local i
+    for ((i = 0; i < ${#BARS}; i++)); do
+        script="${script}s/${i}/${BARS:${i}:1}/g;"
+    done
+    printf '%s' "$script"
 }
-trap cleanup EXIT INT TERM
 
-cat > "$cfg" <<'EOF'
+write_cava_config() {
+    local config_path="$1"
+    cat > "$config_path" <<'EOF'
 [general]
 framerate = 30
 bars = 10
@@ -33,19 +31,46 @@ raw_target = /dev/stdout
 data_format = ascii
 ascii_max_range = 7
 EOF
+}
 
-# Run in the background + wait so SIGTERM from waybar/systemd is handled immediately
-# (a foreground pipeline would defer the trap until cava exits, stalling shutdown).
-flag="$cfg.active"
+cfg="$(mktemp /tmp/waybar-cava.XXXXXX.conf)"
+flag="${cfg}.active"
+watcher_pid=""
+pipeline_pid=""
+
+cleanup() {
+    trap - EXIT INT TERM
+    [[ -n "$watcher_pid" ]] && kill "$watcher_pid" 2>/dev/null || true
+    [[ -n "$pipeline_pid" ]] && kill "$pipeline_pid" 2>/dev/null || true
+    rm -f "$cfg" "$flag"
+    exit 0
+}
+trap cleanup EXIT INT TERM
+
+write_cava_config "$cfg"
+sed_script="$(build_bar_sed_script)"
+
+# Background watcher + pipeline let SIGTERM interrupt `wait` immediately.
 (
     while true; do
-        if playerctl status >/dev/null 2>&1; then touch "$flag"; else rm -f "$flag"; fi
-        sleep 1
+        if playerctl status >/dev/null 2>&1; then
+            touch "$flag"
+        else
+            rm -f "$flag"
+        fi
+        sleep "$POLL_INTERVAL"
     done
 ) &
+watcher_pid=$!
 
-# Empty output makes waybar hide the module when no media player is open
-cava -p "$cfg" | sed -u "$dict" | while IFS= read -r line; do
-    if [[ -e "$flag" ]]; then echo "$line"; else echo ""; fi
+# Emit empty lines when no media player is active so Waybar hides the module.
+cava -p "$cfg" | sed -u "$sed_script" | while IFS= read -r line; do
+    if [[ -e "$flag" ]]; then
+        echo "$line"
+    else
+        echo ""
+    fi
 done &
-wait
+pipeline_pid=$!
+
+wait "$pipeline_pid"

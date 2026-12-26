@@ -144,10 +144,7 @@ vim.lsp.config['luals'] = {
             diagnostics = { globals = { 'vim' } },
             workspace = {
                 checkThirdParty = false,
-                library = vim.list_extend(
-                    vim.api.nvim_get_runtime_file('', true),
-                    { '/home/tony/repos/oxwm/templates' }
-                ),
+                library = vim.api.nvim_get_runtime_file('', true),
             },
             telemetry = { enable = false },
         },
@@ -170,10 +167,22 @@ local function php_view_diagnostics(err, result, ctx)
     local client = vim.lsp.get_client_by_id(ctx.client_id)
     local root = client and client.root_dir
     if result and root and result.uri:find('/views/', 1, true) then
+        local search_paths = vim.tbl_filter(function(p)
+            return vim.uv.fs_stat(p) ~= nil
+        end, { root .. '/controllers', root .. '/lib/render.php' })
+
         local passed = { current_user = true }
-        local keys = vim.fn.systemlist({ 'rg', '-o', '--no-filename', '-r', '$1', "'(\\w+)'\\s*=>",
-            root .. '/controllers', root .. '/lib/render.php' })
-        for _, k in ipairs(keys) do passed[k] = true end
+        if #search_paths > 0 then
+            local cmd = { 'rg', '-o', '--no-filename', '-r', '$1', "'(\\w+)'\\s*=>" }
+            vim.list_extend(cmd, search_paths)
+            local keys = vim.fn.systemlist(cmd)
+            if vim.v.shell_error == 0 then
+                for _, k in ipairs(keys) do
+                    passed[k] = true
+                end
+            end
+        end
+
         result.diagnostics = vim.tbl_filter(function(d)
             local name = d.message:match("^Undefined variable '%$([%w_]+)'")
             return not (name and passed[name])
@@ -270,20 +279,10 @@ vim.lsp.config['rust_analyzer'] = {
 
 -- C / C++ via clangd
 vim.lsp.config['clangd'] = {
-    cmd = {
-        'clangd',
-        -- '--background-index',
-        -- '--clang-tidy',
-        -- '--header-insertion=never',
-        -- '--completion-style=detailed',
-        -- '--query-driver=/nix/store/*-gcc-*/bin/gcc*,/nix/store/*-clang-*/bin/clang*,/run/current-system/sw/bin/cc*',
-    },
+    cmd = { 'clangd' },
     filetypes = { 'c', 'cpp', 'objc', 'objcpp' },
     root_markers = { 'compile_commands.json', '.clangd', 'configure.ac', 'Makefile', '.git' },
     capabilities = caps,
-    -- init_options = {
-    --     fallbackFlags = { '-std=c23' }, -- Default to C23
-    -- },
 }
 
 vim.lsp.config['c3lsp'] = {

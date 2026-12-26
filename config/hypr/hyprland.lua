@@ -1,5 +1,4 @@
 -- Modular Hyprland Lua configuration
--- Original starter config backed up at ~/.config/hypr/hyprland.lua.bak
 
 require("conf.env")
 require("conf.monitors")

@@ -7,11 +7,25 @@ Rectangle {
     id: root
     width: 1920
     height: 1080
-    color: config.bg || "#1b1423"
+
+    readonly property color colBg: config.bg || "#1b1423"
+    readonly property color colFg: config.color || "#f3e6f7"
+    readonly property color colAccent: config.accent || "#f7b2db"
+    readonly property color colPrimary: config.primary || "#e88fc4"
+    readonly property color colBorder: config.border || "#4e3c5f"
+    readonly property color colMuted: config.muted || "#a98fc2"
+    readonly property color colError: config.error || "#ff6e9c"
+    readonly property string uiFont: config.font || "JetBrainsMono Nerd Font"
+
+    color: colBg
 
     property int sessionIndex: sessionModel.lastIndex >= 0 ? sessionModel.lastIndex : 0
     property string errorMessage: ""
     property date now: new Date()
+
+    function attemptLogin() {
+        sddm.login(userInput.text, passwordInput.text, root.sessionIndex)
+    }
 
     Timer {
         interval: 1000
@@ -53,7 +67,7 @@ Rectangle {
         }
     }
 
-    // Left-aligned clock + login form (inspired by minimalist side-panel greeters)
+    // Left-aligned clock + login form
     Column {
         id: loginColumn
         width: 310
@@ -62,23 +76,20 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 14
 
-        // Big Clock
         Text {
             text: Qt.formatTime(root.now, "HH:mm")
-            color: config.color || "#f3e6f7"
-            font.family: config.font || "JetBrainsMono Nerd Font"
+            color: root.colFg
+            font.family: root.uiFont
             font.pixelSize: 64
             font.bold: true
             anchors.horizontalCenter: parent.horizontalCenter
         }
 
-        // Date
         Text {
             text: Qt.formatDate(root.now, "dddd d")
-            color: config.accent || "#f7b2db"
-            font.family: config.font || "JetBrainsMono Nerd Font"
+            color: root.colAccent
+            font.family: root.uiFont
             font.pixelSize: 16
-            font.bold: false
             anchors.horizontalCenter: parent.horizontalCenter
             bottomPadding: 28
         }
@@ -90,7 +101,7 @@ Rectangle {
             radius: 20
             color: "#b01b1423"
             border.width: 1
-            border.color: userInput.activeFocus ? (config.primary || "#e88fc4") : (config.border || "#4e3c5f")
+            border.color: userInput.activeFocus ? root.colPrimary : root.colBorder
 
             RowLayout {
                 anchors.fill: parent
@@ -100,8 +111,8 @@ Rectangle {
 
                 Text {
                     text: "󰀄"
-                    color: config.accent || "#f7b2db"
-                    font.family: config.font || "JetBrainsMono Nerd Font"
+                    color: root.colAccent
+                    font.family: root.uiFont
                     font.pixelSize: 15
                 }
 
@@ -109,13 +120,13 @@ Rectangle {
                     id: userInput
                     Layout.fillWidth: true
                     text: userModel.lastUser || ""
-                    color: config.color || "#f3e6f7"
-                    font.family: config.font || "JetBrainsMono Nerd Font"
+                    color: root.colFg
+                    font.family: root.uiFont
                     font.pixelSize: 13
                     verticalAlignment: TextInput.AlignVCenter
                     horizontalAlignment: TextInput.AlignHCenter
-                    selectionColor: config.primary || "#e88fc4"
-                    selectedTextColor: config.bg || "#1b1423"
+                    selectionColor: root.colPrimary
+                    selectedTextColor: root.colBg
                     clip: true
                     KeyNavigation.tab: passwordInput
                     Keys.onReturnPressed: passwordInput.forceActiveFocus()
@@ -131,7 +142,7 @@ Rectangle {
             radius: 20
             color: "#b01b1423"
             border.width: 1
-            border.color: passwordInput.activeFocus ? (config.primary || "#e88fc4") : (config.border || "#4e3c5f")
+            border.color: passwordInput.activeFocus ? root.colPrimary : root.colBorder
 
             RowLayout {
                 anchors.fill: parent
@@ -141,8 +152,8 @@ Rectangle {
 
                 Text {
                     text: "󰌾"
-                    color: config.accent || "#f7b2db"
-                    font.family: config.font || "JetBrainsMono Nerd Font"
+                    color: root.colAccent
+                    font.family: root.uiFont
                     font.pixelSize: 15
                 }
 
@@ -151,19 +162,19 @@ Rectangle {
                     Layout.fillWidth: true
                     echoMode: TextInput.Password
                     passwordCharacter: "•"
-                    color: config.color || "#f3e6f7"
-                    font.family: config.font || "JetBrainsMono Nerd Font"
+                    color: root.colFg
+                    font.family: root.uiFont
                     font.pixelSize: 14
                     verticalAlignment: TextInput.AlignVCenter
                     horizontalAlignment: TextInput.AlignHCenter
-                    selectionColor: config.primary || "#e88fc4"
-                    selectedTextColor: config.bg || "#1b1423"
+                    selectionColor: root.colPrimary
+                    selectedTextColor: root.colBg
                     clip: true
                     focus: true
                     KeyNavigation.backtab: userInput
                     KeyNavigation.tab: loginButton
-                    Keys.onReturnPressed: sddm.login(userInput.text, passwordInput.text, root.sessionIndex)
-                    Keys.onEnterPressed: sddm.login(userInput.text, passwordInput.text, root.sessionIndex)
+                    Keys.onReturnPressed: root.attemptLogin()
+                    Keys.onEnterPressed: root.attemptLogin()
                 }
             }
         }
@@ -174,14 +185,14 @@ Rectangle {
             width: parent.width
             height: 40
             radius: 20
-            color: loginArea.containsMouse ? (config.primary || "#e88fc4") : (config.accent || "#f7b2db")
+            color: loginArea.containsMouse ? root.colPrimary : root.colAccent
             activeFocusOnTab: true
 
             Text {
                 anchors.centerIn: parent
                 text: "Login"
-                color: config.bg || "#1b1423"
-                font.family: config.font || "JetBrainsMono Nerd Font"
+                color: root.colBg
+                font.family: root.uiFont
                 font.pixelSize: 13
                 font.bold: true
             }
@@ -191,19 +202,18 @@ Rectangle {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onClicked: sddm.login(userInput.text, passwordInput.text, root.sessionIndex)
+                onClicked: root.attemptLogin()
             }
 
-            Keys.onReturnPressed: sddm.login(userInput.text, passwordInput.text, root.sessionIndex)
-            Keys.onEnterPressed: sddm.login(userInput.text, passwordInput.text, root.sessionIndex)
+            Keys.onReturnPressed: root.attemptLogin()
+            Keys.onEnterPressed: root.attemptLogin()
         }
 
-        // Error feedback
         Text {
             text: root.errorMessage
             visible: root.errorMessage.length > 0
-            color: config.error || "#ff6e9c"
-            font.family: config.font || "JetBrainsMono Nerd Font"
+            color: root.colError
+            font.family: root.uiFont
             font.pixelSize: 11
             anchors.horizontalCenter: parent.horizontalCenter
         }
@@ -221,8 +231,8 @@ Rectangle {
             id: sessionLabel
             anchors.horizontalCenter: parent.horizontalCenter
             text: "Session (" + (sessionModel.data(sessionModel.index(root.sessionIndex, 0), Qt.DisplayRole) || "Hyprland") + ")"
-            color: config.muted || "#a98fc2"
-            font.family: config.font || "JetBrainsMono Nerd Font"
+            color: root.colMuted
+            font.family: root.uiFont
             font.pixelSize: 11
 
             MouseArea {
@@ -242,8 +252,8 @@ Rectangle {
 
             Text {
                 text: "Reboot"
-                color: rebootMouse.containsMouse ? (config.accent || "#f7b2db") : (config.muted || "#a98fc2")
-                font.family: config.font || "JetBrainsMono Nerd Font"
+                color: rebootMouse.containsMouse ? root.colAccent : root.colMuted
+                font.family: root.uiFont
                 font.pixelSize: 11
                 MouseArea {
                     id: rebootMouse
@@ -256,14 +266,14 @@ Rectangle {
 
             Text {
                 text: "·"
-                color: config.border || "#4e3c5f"
+                color: root.colBorder
                 font.pixelSize: 11
             }
 
             Text {
                 text: "Shutdown"
-                color: powerMouse.containsMouse ? (config.error || "#ff6e9c") : (config.muted || "#a98fc2")
-                font.family: config.font || "JetBrainsMono Nerd Font"
+                color: powerMouse.containsMouse ? root.colError : root.colMuted
+                font.family: root.uiFont
                 font.pixelSize: 11
                 MouseArea {
                     id: powerMouse

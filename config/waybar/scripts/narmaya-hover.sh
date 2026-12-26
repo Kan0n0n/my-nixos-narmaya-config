@@ -2,57 +2,68 @@
 set -euo pipefail
 
 # One-shot hover-triggered butterfly slash animator for Waybar's custom/power.
-# Plays a single graceful slash (slash1 -> slash2 -> slash3 -> idle) each time
-# the cursor enters Narmaya, then resets once the cursor leaves.
-
-BAR_H=30
-BTN_X_MIN=6
-BTN_X_MAX=48
+readonly BAR_HEIGHT=30
+readonly BTN_X_MIN=6
+readonly BTN_X_MAX=48
+readonly DEFAULT_MONITOR_HEIGHT=720
+readonly HOVER_POLL_SECS=0.12
+readonly IDLE_POLL_SECS=0.14
+readonly SLASH_FRAME_SECS=0.18
+readonly SLASH_END_SECS=0.20
 
 get_logical_height() {
-    local h scale
-    h=$(hyprctl monitors | awk '/^[[:space:]]+[0-9]+x[0-9]+@/{split($1,a,"x"); split(a[2],b,"@"); print b[1]; exit}')
-    scale=$(hyprctl monitors | awk '/^[[:space:]]+scale:/{print $2; exit}')
-    if [[ -n "${h:-}" && -n "${scale:-}" ]]; then
-        awk -v h="$h" -v s="$scale" 'BEGIN{printf "%d", h / s}'
+    local raw_height scale
+    raw_height="$(hyprctl monitors | awk '/^[[:space:]]+[0-9]+x[0-9]+@/{split($1,a,"x"); split(a[2],b,"@"); print b[1]; exit}')"
+    scale="$(hyprctl monitors | awk '/^[[:space:]]+scale:/{print $2; exit}')"
+
+    if [[ -n "${raw_height:-}" && -n "${scale:-}" ]]; then
+        awk -v h="$raw_height" -v s="$scale" 'BEGIN{printf "%d", h / s}'
     else
-        echo 720
+        echo "$DEFAULT_MONITOR_HEIGHT"
     fi
 }
 
-MON_H="$(get_logical_height)"
-BTN_Y_MIN=$(( MON_H - BAR_H - 4 ))
-
-emit() {
+emit_state() {
     printf '{"text":" ","class":"%s","tooltip":"Power Menu (Lock / Suspend / Logout / Reboot / Shutdown)"}\n' "$1"
 }
 
 is_hovered() {
+    local btn_y_min="$1" mon_h="$2"
     local pos cx cy
     pos="$(hyprctl cursorpos 2>/dev/null)" || return 1
     IFS=', ' read -r cx cy <<< "$pos"
-    [[ -n "${cx:-}" && -n "${cy:-}" ]] || return 1
-    (( cx >= BTN_X_MIN && cx <= BTN_X_MAX && cy >= BTN_Y_MIN && cy <= MON_H + 2 ))
+    [[ "${cx:-}" =~ ^-?[0-9]+$ && "${cy:-}" =~ ^-?[0-9]+$ ]] || return 1
+    (( cx >= BTN_X_MIN && cx <= BTN_X_MAX && cy >= btn_y_min && cy <= mon_h + 2 ))
 }
 
-emit "idle"
-played=0
+play_slash_animation() {
+    emit_state "slash1"
+    sleep "$SLASH_FRAME_SECS"
+    emit_state "slash2"
+    sleep "$SLASH_FRAME_SECS"
+    emit_state "slash3"
+    sleep "$SLASH_END_SECS"
+    emit_state "idle"
+}
 
-while true; do
-    if is_hovered; then
-        if (( played == 0 )); then
-            played=1
-            emit "slash1"
-            sleep 0.18
-            emit "slash2"
-            sleep 0.18
-            emit "slash3"
-            sleep 0.20
-            emit "idle"
+main() {
+    local mon_h btn_y_min played=0
+    mon_h="$(get_logical_height)"
+    btn_y_min=$(( mon_h - BAR_HEIGHT - 4 ))
+
+    emit_state "idle"
+    while true; do
+        if is_hovered "$btn_y_min" "$mon_h"; then
+            if (( played == 0 )); then
+                played=1
+                play_slash_animation
+            fi
+            sleep "$HOVER_POLL_SECS"
+        else
+            played=0
+            sleep "$IDLE_POLL_SECS"
         fi
-        sleep 0.12
-    else
-        played=0
-        sleep 0.14
-    fi
-done
+    done
+}
+
+main "$@"
