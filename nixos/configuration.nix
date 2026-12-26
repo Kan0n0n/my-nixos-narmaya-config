@@ -35,8 +35,6 @@
   networking = {
     hostName = "philine-on-nixos";
     networkmanager.enable = true;
-    # NOTE: Keep wireless.enable only if you intentionally use wpa_supplicant alongside NetworkManager.
-    wireless.enable = true;
     firewall = {
       allowedTCPPorts = [ 24800 ];
       allowedUDPPorts = [ 24800 ];
