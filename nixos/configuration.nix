@@ -31,6 +31,19 @@
     optimise.automatic = true;
   };
 
+  #Swap
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50; 
+  };
+
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 4 * 1024;
+    }
+  ];
+
   # Networking
   networking = {
     hostName = "philine-on-nixos";
@@ -158,7 +171,6 @@
       hypridle
       hyprpicker
       hyprlandPlugins.hyprbars
-      mpvpaper
       wl-clipboard
       cliphist
       grim
@@ -170,13 +182,14 @@
       pavucontrol
 
       # Archives & media
-      xarchiver
-      unar
+      # xarchiver
+      # unar
       p7zip
       zip
       unzip
       ffmpeg
       wf-recorder
+      vlc
 
       # File manager & Qt/icon theming
       kdePackages.dolphin
