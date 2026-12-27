@@ -1,52 +1,33 @@
-# Narmaya Plum — NixOS + Hyprland Dotfiles
+# Narmaya Blossom / Plum — NixOS + Hyprland + Quickshell (BrutalDots)
 
-Complete pink–purple Narmaya-themed NixOS + Hyprland setup (deep plum-night `#1b1423`, sakura pink `#e88fc4`, glow pink `#f7b2db`, lavender `#b68cf5`).
+Neo-brutalist Hyprland desktop built on **Quickshell (BrutalDots)** with a **Narmaya Blossom (Light)** and **Narmaya Plum (Dark)** palette, hard 2px borders, offset shadows, and adaptive wallpapers.
 
 ## What's Included
-- **Hyprland** (`config/hypr/`) — Lua config, pink→purple borders, `hyprbars` i3-style titlebars, live `mpvpaper` animated wallpaper, `hyprlock`
-- **Waybar** (`config/waybar/`) — `26px` slim glowing bar, chibi Narmaya power button, osu!-style vertical power menu with Narmaya standee
-- **Rofi** (`config/rofi/`) — app launcher banner + vertical power menu theme
-- **Mako** (`config/mako/`) — notifications
-- **Kitty & Alacritty** (`config/kitty/`, `config/alacritty/`) — harmonized ANSI palettes
-- **Starship & Fastfetch** (`config/starship.toml`, `config/fastfetch/`)
-- **Neovim** (`config/nvim/`) — `tokyonight` Narmaya Plum overrides + matching `lualine`
-- **Cava** (`config/cava/themes/narmaya`) — pink→lavender gradient
-- **GTK 3 / 4 & Qt / Dolphin** — dark plum overrides, `NarmayaPlum.colors`, `Papirus-Dark` icons, `Narmaya-Cursor`
-- **SDDM** (`local-share/sddm-themes/narmaya-plum/`) — left-aligned clock + pill login theme
-- **GRUB2** (`local-share/grub-themes/narmaya-wave-blur/`) — Wave-blur-right-dark Narmaya theme (`2160×1440`)
-- **Helium Browser** (`local-share/helium-themes/narmaya-plum/`) — unpacked Chromium theme
-- **Antigravity IDE** (`antigravity-plugin/narmaya-plum/`) — custom UI theme plugin
-- **Wallpapers** (`wallpapers/`) — color-graded `narmaya-plum.jpg` & `narmaya-tokyonight-animated.mp4`
-- **NixOS Config** (`nixos/`) — `configuration.nix`, `flake.nix`, `flake.lock`
+- **Quickshell (`config/quickshell/brutal/`, `config/brutaldots/`)** — Unified pink-to-white top bar with centered MPRIS + Cava visualizer, Lighthouse-style wallpaper picker (adaptive Light/Dark Narmaya), vertical Narmaya power menu, Narmaya launcher banner, notifications with Narmaya icon, dashboard, desktop widgets (`Tasks`, `Pomodoro`, `Clock`, `Calendar`, `Weather`, `MPRIS`), lock screen, idle daemon, OSD, and polkit agent.
+- **Hyprland (`config/hypr/`)** — Modular Lua config (`hyprland.lua` + `hyprland/` + `custom/` overrides for `jp` keyboard, `numlock_by_default = false`, `Narmaya-Cursor`, and `monitors.lua`).
+- **Kitty, Starship & Fastfetch (`config/kitty/`, `config/starship.toml`, `config/fastfetch/`)** — Harmonized Narmaya Light/Dark terminal palettes (live-switched on `SUPER + SHIFT + T`), pill prompt, and chibi Narmaya fetch.
+- **Neovim (`config/nvim/`)**, **Cava (`config/cava/`)**, **GTK 3 / 4 & Qt / Dolphin**
+- **SDDM (`local-share/sddm-themes/narmaya-plum/`)** & **GRUB2 (`local-share/grub-themes/narmaya-wave-blur/`)**
+- **Helium Browser (`local-share/helium-themes/narmaya-plum/`)** & **Antigravity IDE (`antigravity-plugin/narmaya-plum/`)**
+- **Wallpapers (`wallpapers/`)** — 4K `narmaya-light-blossom.png` (Light) & `narmaya-night-plum.jpg` (Dark)
+- **NixOS Config (`nixos/`)** — `configuration.nix`, `flake.nix`, `flake.lock` (includes `quickshell` & `hyprsunset`)
 
 > **Note:** `hardware-configuration.nix` is intentionally excluded. Always keep the target machine's own `/etc/nixos/hardware-configuration.nix`.
 
 ---
 
-## 1. Push This Repo to GitHub (from current laptop)
+## Setting Up on a Fresh NixOS (No DE) — e.g. Acer Nitro 5
 
-Create an empty repository on GitHub (e.g. `narmaya-nixos-dotfiles`), then run:
-
+### 1. Clone the repository
+If `git` is not installed yet on your minimal NixOS install, open a temporary shell with it:
 ```bash
-cd ~/narmaya-nixos-dotfiles
-git branch -M main
-git remote add origin https://github.com/<YOUR_USER>/narmaya-nixos-dotfiles.git
-git push -u origin main
-```
-
----
-
-## 2. Set Up on Your Main Laptop (NixOS)
-
-### Step A: Clone the repo
-```bash
-git clone https://github.com/<YOUR_USER>/narmaya-nixos-dotfiles.git ~/narmaya-nixos-dotfiles
+nix-shell -p git
+git clone https://github.com/Kan0n0n/my-nixos-narmaya-config.git ~/narmaya-nixos-dotfiles
 cd ~/narmaya-nixos-dotfiles
 ```
 
-### Step B: Install NixOS config + SDDM & GRUB themes
-**Do NOT overwrite your main laptop's `/etc/nixos/hardware-configuration.nix`!**
-
+### 2. Copy NixOS config & boot/login themes
+**Do NOT overwrite your Acer Nitro 5's `/etc/nixos/hardware-configuration.nix`!**
 ```bash
 sudo mkdir -p /etc/nixos/sddm-themes /etc/nixos/grub-themes
 sudo cp -r local-share/sddm-themes/narmaya-plum /etc/nixos/sddm-themes/
@@ -54,27 +35,49 @@ sudo cp -r local-share/grub-themes/narmaya-wave-blur /etc/nixos/grub-themes/
 sudo cp nixos/configuration.nix nixos/flake.nix nixos/flake.lock /etc/nixos/
 ```
 
-Before rebuilding, edit `/etc/nixos/configuration.nix` for your main laptop if needed:
-- `networking.hostName`
-- `users.users."philine"` (change username if different)
-- `services.xserver.xkb.layout` (currently `"jp"`)
-- `boot.loader.grub.gfxmodeEfi` (match your main laptop's screen resolution)
+### 3. Adjust `/etc/nixos/configuration.nix` for your Acer Nitro 5
+Before rebuilding, edit `/etc/nixos/configuration.nix`:
+- `networking.hostName` (e.g. `"acer-nitro-5"`)
+- `users.users."philine"` (keep or change username if different)
+- `services.xserver.xkb.layout` (currently `"jp"`; change to `"us"` if your Nitro 5 has a US keyboard)
+- `boot.loader.grub.gfxmodeEfi` (e.g. `"1920x1080"` for a 1080p Nitro 5 panel)
 - `system.stateVersion` (keep the version NixOS originally installed on that machine)
+- **If your Acer Nitro 5 has an NVIDIA GPU**, add NVIDIA Wayland/PRIME support to `/etc/nixos/configuration.nix`:
+  ```nix
+  hardware.graphics.enable = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = false; # set true for RTX 20xx+ if preferred
+    nvidiaSettings = true;
+  };
+  ```
 
-Then rebuild:
+### 4. Rebuild NixOS with flakes
 ```bash
-sudo nixos-rebuild switch
+sudo nixos-rebuild switch --flake /etc/nixos#philine-on-nixos
 ```
+*(If you changed `networking.hostName`, update `nixosConfigurations.<hostname>` in `/etc/nixos/flake.nix` to match, or pass `#philine-on-nixos`.)*
 
-### Step C: Install all user dotfiles, themes, cursor & wallpapers
+### 5. Install user dotfiles, Quickshell, themes & wallpapers
 ```bash
 chmod +x ./install.sh
 ./install.sh
 ```
 
-### Step D: Post-install tweaks
-- **Monitor setup:** update `~/.config/hypr/conf/monitors.lua` for your main laptop's resolution and scale.
-- **Hardcoded paths:** if your username on the main laptop is NOT `philine`, replace `/home/philine` in `~/.config/waybar/style.css`, `~/.config/rofi/*.rasi`, `~/.config/hypr/hyprlock.conf`, and `~/.config/hypr/conf/autostart.lua`.
-- **Helium theme:** open `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select `~/.local/share/helium-themes/narmaya-plum`.
-- **Antigravity theme:** open **Settings > Appearance > Preset** → select **Narmaya Plum**.
-- **Reboot** to see GRUB, SDDM, Hyprland, `hyprbars`, Waybar, and the color-graded animated wallpaper all together!
+### 6. Adjust monitor scale & keyboard for Acer Nitro 5
+- Edit `~/.config/hypr/monitors.lua` for your Nitro 5 display (e.g. `mode = "1920x1080@144"` or `"preferred"`, `scale = 1`).
+- Edit `~/.config/hypr/custom/general.lua` if you use `kb_layout = "us"` instead of `"jp"`.
+- Reboot and select **Hyprland (UWSM)** in SDDM!
+
+---
+
+## Keybinds
+- `SUPER + Space` — Launcher (with Narmaya banner)
+- `SUPER + D` — Dashboard (Overview, Settings, Keybinds, Monitors)
+- `SUPER + W` — Desktop Widgets (Tasks, Pomodoro, Clock, Calendar, Weather, MPRIS)
+- `SUPER + SHIFT + W` — Lighthouse Wallpaper Picker
+- `SUPER + SHIFT + T` — Toggle Light (Narmaya Blossom) / Dark (Narmaya Plum)
+- `SUPER + V` — Clipboard History
+- `SUPER + Escape` — Vertical Narmaya Power Menu
+- `SUPER + ALT + L` — Lock Screen

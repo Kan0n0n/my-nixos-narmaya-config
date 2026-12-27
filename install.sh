@@ -19,14 +19,8 @@ rewrite_hardcoded_home() {
     fi
 
     local files=(
-        "$HOME/.config/rofi/config.rasi"
-        "$HOME/.config/rofi/narmaya.rasi"
-        "$HOME/.config/rofi/power-menu.rasi"
-        "$HOME/.config/waybar/style.css"
-        "$HOME/.config/hypr/hyprlock.conf"
-        "$HOME/.config/hypr/hyprpaper.conf"
-        "$HOME/.config/hypr/conf/autostart.lua"
-        "$HOME/.config/hypr/conf/keybinds.lua"
+        "$HOME/.config/brutaldots/settings.json"
+        "$HOME/.config/fastfetch/config.jsonc"
     )
 
     local file

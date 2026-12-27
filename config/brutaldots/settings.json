@@ -1,0 +1,115 @@
+{
+    "apps": {
+        "browser": "helium",
+        "chat": "discord",
+        "editor": "antigravity",
+        "files": "dolphin",
+        "music": "vlc",
+        "terminal": "kitty"
+    },
+    "avatar": "/home/philine/.config/fastfetch/narmaya-chibi.png",
+    "bar": {
+        "height": 32,
+        "showMedia": true,
+        "sideMargin": 12,
+        "topMargin": 6,
+        "trayHidePassive": false,
+        "trayIgnored": [
+        ]
+    },
+    "capture": {
+        "annotate": false,
+        "directory": ""
+    },
+    "idle": {
+        "dimAfter": 300,
+        "dimOpacity": 0.55,
+        "inhibitFullscreen": true,
+        "lockAfter": 600,
+        "screenOffAfter": 900,
+        "suspendAfter": 0
+    },
+    "lock": {
+        "message": "Narmaya Plum",
+        "pamConfig": "login"
+    },
+    "media": {
+        "visualizer": true,
+        "visualizerBars": 28,
+        "visualizerSmoothing": 20
+    },
+    "nightLight": {
+        "customOff": 7,
+        "customOn": 20,
+        "scheduleCustom": false,
+        "scheduleSunset": false,
+        "temperature": 6787
+    },
+    "pomodoro": {
+        "focus": 25,
+        "longBreak": 15,
+        "roundsBeforeLong": 4,
+        "shortBreak": 5
+    },
+    "quickLinks": [
+        {
+            "color": "grey",
+            "icon": "github",
+            "name": "GitHub",
+            "url": "https://github.com"
+        },
+        {
+            "color": "coral",
+            "icon": "reddit",
+            "name": "Reddit",
+            "url": "https://reddit.com"
+        },
+        {
+            "color": "red",
+            "icon": "youtube",
+            "name": "YouTube",
+            "url": "https://youtube.com"
+        },
+        {
+            "color": "green",
+            "icon": "whatsapp",
+            "name": "WhatsApp",
+            "url": "https://web.whatsapp.com"
+        },
+        {
+            "color": "pink",
+            "icon": "mail",
+            "name": "Gmail",
+            "url": "https://mail.google.com"
+        },
+        {
+            "color": "lavender",
+            "icon": "twitch",
+            "name": "Twitch",
+            "url": "https://twitch.tv"
+        }
+    ],
+    "statusText": "Narmaya Plum",
+    "theme": {
+        "dark": false,
+        "syncApps": true
+    },
+    "userName": "philine",
+    "wallpaper": {
+        "adaptive": false,
+        "darkPath": "/home/philine/Pictures/Wallpapers/narmaya-night-plum.jpg",
+        "directory": "/home/philine/Pictures/Wallpapers",
+        "enabled": true,
+        "lightPath": "/home/philine/Pictures/Wallpapers/narmaya-light-blossom.png",
+        "mode": "fill",
+        "path": "/home/philine/Pictures/Wallpapers/narmaya-light-blossom.png",
+        "pattern": "grid",
+        "patternOpacity": 0.06,
+        "patternSpacing": 44
+    },
+    "weatherLocation": "Ho Chi Minh City",
+    "weatherMetric": true,
+    "widgets": {
+        "layer": "top"
+    }
+}

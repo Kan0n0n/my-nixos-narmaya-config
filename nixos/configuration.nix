@@ -44,6 +44,14 @@
     }
   ];
 
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    extra-substituters = [ "https://mandara.cachix.org" ];
+    extra-trusted-public-keys = [
+      "mandara.cachix.org-1:oOp26vScHzVwCDKAGScpvgPFE8r06UQpDyCdA5u1gh8="
+    ];
+  };
+
   # Networking
   networking = {
     hostName = "philine-on-nixos";
@@ -159,18 +167,12 @@
       zsh-fzf-tab
       zsh-history-substring-search
 
-      # Terminals & desktop utilities
+      # Terminals & desktop utilities (BrutalDots + Quickshell)
       alacritty
       kitty
-      rofi
-      waybar
-      mako
-      hyprpolkitagent
-      hyprpaper
-      hyprlock
-      hypridle
+      quickshell
+      hyprsunset
       hyprpicker
-      hyprlandPlugins.hyprbars
       wl-clipboard
       cliphist
       grim
@@ -178,7 +180,6 @@
       satty
       brightnessctl
       playerctl
-      networkmanagerapplet
       pavucontrol
 
       # Archives & media

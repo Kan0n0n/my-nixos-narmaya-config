@@ -1,95 +1,151 @@
-"$schema" = "https://starship.rs/config-schema.json"
+# BrutalDots prompt.
+#
+# Rounded pills: a U+E0B6 cap, a run of background, a U+E0B4 cap. The brand and
+# directory share one shape, which is why the first has no right cap.
+#
+# Colour is always a background here, never text, and the caps and prompt mark
+# use ANSI indices so they follow the terminal. See AGENTS.md "The terminal"
+# before changing either — both rules have a legibility floor behind them.
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+palette = "brutaldots"
 
 add_newline = true
-palette = "narmaya_plum"
 
-format = """
-$directory$git_branch$git_status$nix_shell$lua$rust$golang$c$zig$nodejs$python$cmd_duration
-$character"""
+format = "$os$directory$git_branch$git_status$cmd_duration$status$character"
 
-[palettes.narmaya_plum]
-bg      = "#1b1423"
-fg      = "#f3e6f7"
-muted   = "#6b567d"
-blue    = "#b68cf5"
-cyan    = "#f7b2db"
-green   = "#d9a4eb"
-yellow  = "#f0b98c"
-orange  = "#f5a97f"
-magenta = "#e88fc4"
-red     = "#ff6e9c"
+# ── Palette ──────────────────────────────────────────────────────────────────
+# The pastels are Config/Theme.qml verbatim, and `ink` is its ink. Retheming
+# the prompt is a matter of editing this table. There is no dark counterpart
+# and there does not need to be: `ink` is only ever used on top of one of the
+# blocks below, never on the terminal's own background.
+[palettes.brutaldots]
+ink        = "#1B1423"
+base       = "#FDF6FA"
 
+red        = "#FF8A9E"
+coral      = "#F0A6D2"
+salmon     = "#E88FC4"
+orange     = "#F5A97F"
+peach      = "#F7B2DB"
+yellow     = "#F2DC8F"
+green      = "#B8E0B4"
+mint       = "#A5D6C3"
+teal       = "#8FD3CE"
+blue       = "#A6B8F5"
+lavender   = "#B68CF5"
+purple     = "#CE93D8"
+pink       = "#F7B2DB"
+grey       = "#DED0E6"
+
+# ── The brand cap ────────────────────────────────────────────────────────────
+# An ink pill with the distro mark in cream, joined straight into the
+# directory pill beside it — one rounded shape in two colours, which is the
+# whole visual idea. It has no right cap for that reason.
+[os]
+disabled = false
+format = "[](fg:ink)[ $symbol ](fg:base bg:ink)"
+
+[os.symbols]
+Arch       = "󰣇"
+CachyOS    = "󰣇"
+EndeavourOS = "󰣇"
+Manjaro    = "󱄛"
+Debian     = "󰣚"
+Ubuntu     = "󰕈"
+Fedora     = "󰣛"
+NixOS      = "󱄅"
+Alpine     = "󰔬"
+Gentoo     = "󰣨"
+openSUSE   = "󰆧"
+Void       = "󰠳"
+Linux      = "󰌽"
+Macos      = "󰀵"
+Windows    = "󰖳"
+
+# ── Where you are ────────────────────────────────────────────────────────────
 [directory]
-style = "bold blue"
+style             = "fg:ink bg:peach"
+read_only_style   = "fg:ink bg:peach"
+home_symbol       = "~"
+read_only         = " "
 truncation_length = 3
 truncation_symbol = "…/"
-read_only = " "
-read_only_style = "red"
+format = "[ 󰉋 $path]($style)[$read_only ]($read_only_style)[](fg:peach) "
 
+[directory.substitutions]
+"Desktop"   = ""
+"Documents" = ""
+"Downloads" = ""
+"Music"     = "󰎈"
+"Pictures"  = ""
+"Videos"    = ""
+
+# ── Git ──────────────────────────────────────────────────────────────────────
+# Two pills, not one: the branch is always mint, and the status pill only
+# exists when the tree has something to say. A clean tree is one calm pill.
 [git_branch]
-symbol = " "
-style = "bold magenta"
-format = "on [$symbol$branch(:$remote_branch)]($style) "
+symbol            = "󰘬 "
+truncation_length = 18
+truncation_symbol = "…"
+format = "([](fg:mint)[ $symbol$branch ](fg:ink bg:mint)[](fg:mint) )"
 
 [git_status]
-style = "bold red"
-format = '([\[$all_status$ahead_behind\]]($style) )'
-conflicted = "="
-ahead = "⇡${count}"
-behind = "⇣${count}"
-diverged = "⇕⇡${ahead_count}⇣${behind_count}"
-untracked = "?"
-stashed = "$"
-modified = "!"
-staged = "+"
-renamed = "»"
-deleted = "✘"
+format = "([](fg:coral)[ $all_status$ahead_behind](fg:ink bg:coral)[](fg:coral) )"
+conflicted = "= "
+ahead      = "↑${count} "
+behind     = "↓${count} "
+diverged   = "↑${ahead_count}↓${behind_count} "
+untracked  = "?${count} "
+stashed    = "󰆓 ${count} "
+modified   = "!${count} "
+staged     = "+${count} "
+renamed    = "»${count} "
+deleted    = "${count} "
 
-[nix_shell]
-symbol = " "
-style = "bold cyan"
-format = "via [$symbol$state( \\($name\\))]($style) "
+[git_state]
+format = "([](fg:salmon)[ $state $progress_current/$progress_total ](fg:ink bg:salmon)[](fg:salmon) )"
+cherry_pick = "PICKING"
 
-[lua]
-symbol = " "
-style = "bold blue"
-format = "via [$symbol($version )]($style)"
-
-[rust]
-symbol = " "
-style = "bold orange"
-format = "via [$symbol($version )]($style)"
-
-[golang]
-symbol = " "
-style = "bold cyan"
-format = "via [$symbol($version )]($style)"
-
-[c]
-symbol = " "
-style = "bold blue"
-format = "via [$symbol($version )]($style)"
-
-[zig]
-symbol = " "
-style = "bold yellow"
-format = "via [$symbol($version )]($style)"
-
-[nodejs]
-symbol = " "
-style = "bold green"
-format = "via [$symbol($version )]($style)"
-
-[python]
-symbol = " "
-style = "bold yellow"
-format = "via [$symbol($version )]($style)"
-
+# ── How long that took ───────────────────────────────────────────────────────
 [cmd_duration]
-min_time = 2000
-style = "bold yellow"
-format = "took [$duration]($style) "
+min_time = 500
+format = "([](fg:lavender)[ 󰔟 $duration ](fg:ink bg:lavender)[](fg:lavender) )"
 
+# ── What went wrong ──────────────────────────────────────────────────────────
+[status]
+disabled = false
+format = "([](fg:red)[  $status ](fg:ink bg:red)[](fg:red) )"
+
+# ── The prompt itself ────────────────────────────────────────────────────────
+# The chevrons are Config/Icons.qml's own `chevronRight` and `chevronLeft`, so
+# the prompt is marked with the same glyph the bar and the dashboard use.
+#
+# Both were checked against JetBrainsMono Nerd Font in Regular and Bold. That
+# matters more than it sounds: the obvious "➤" (U+27A4) is *not* in the font,
+# and a missing glyph falls through to whatever fontconfig picks next — rarely
+# a cell-width face, which knocks every pill on the line out of alignment.
+#
+# ANSI *indices* rather than palette names: the table above defines its own
+# `red`, and a pastel is exactly the wrong thing drawn on a bare terminal
+# background. 1, 3 and 4 cannot be shadowed, and are three the terminal itself
+# repaints when the theme flips — index 3 is #883900 on the light palette and
+# #F79E5D on the dark one, so the arrow is always the readable end of its hue.
 [character]
-success_symbol = "[❯](bold green)"
-error_symbol = "[❯](bold red)"
+success_symbol = "[󰅂](bold 3)"
+error_symbol   = "[󰅂](bold 1)"
+vimcmd_symbol  = "[󰅁](bold 4)"
+
+# ── Off ──────────────────────────────────────────────────────────────────────
+# The prompt says where you are and what git thinks. Everything else is one
+# `disabled = false` away, and picks up the palette above when you enable it.
+[package]
+disabled = true
+
+[username]
+disabled = true
+
+[hostname]
+ssh_only = true
+format = "([](fg:lavender)[ 󰒋 $hostname ](fg:ink bg:lavender)[](fg:lavender) )"
